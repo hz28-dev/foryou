@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anniversary❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bg-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 255, 255, 0.4);
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 32px 25px;
+            border-radius: 28px;
+            box-shadow: 0 15px 35px rgba(214, 51, 108, 0.25);
+            text-align: center;
+            width: 330px;
+            z-index: 1;
+        }
+
+        .heart-icon {
+            font-size: 42px;
+            margin-bottom: 8px;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        h2 {
+            color: #c2255c;
+            margin-bottom: 4px;
+            font-size: 21px;
+        }
+
+        p.subtitle {
+            color: #868e96;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .pin-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid #f06595;
+            transition: all 0.2s;
+        }
+
+        .dot.filled {
+            background-color: #f06595;
+            transform: scale(1.15);
+            box-shadow: 0 0 8px rgba(240, 101, 149, 0.5);
+        }
+
+        .separator {
+            color: #faa2c1;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .message {
+            min-height: 36px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #e03131;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .key {
+            background: #fff0f6;
+            border: none;
+            border-radius: 50%;
+            width: 65px;
+            height: 65px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #c2255c;
+            cursor: pointer;
+            margin: 0 auto;
+            transition: all 0.15s;
+            box-shadow: 0 4px 8px rgba(194, 37, 92, 0.08);
+        }
+
+        .key:hover {
+            background: #ffdeeb;
+            transform: translateY(-2px);
+        }
+
+        .key:active {
+            transform: scale(0.92);
+        }
+
+        .key.action {
+            font-size: 13px;
+            background: #ffe3e3;
+            color: #e03131;
+        }
+
+        .shake {
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-8px); }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(6px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+            z-index: 10;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background: linear-gradient(145deg, #ffffff, #fff5f7);
+            padding: 32px 26px;
+            border-radius: 28px;
+            width: 310px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(194, 37, 92, 0.3);
+            border: 2px solid #ffdeeb;
+            transform: scale(0.75) translateY(20px);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-emoji {
+            font-size: 52px;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        .modal-title {
+            color: #c2255c;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .modal-date {
+            display: inline-block;
+            background: #ffdeeb;
+            color: #c2255c;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+
+        .modal-text {
+            color: #495057;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, #ff758c 0%, #c2255c 100%);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(194, 37, 92, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(194, 37, 92, 0.4);
+        }
+
+        .modal-btn:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-hearts" id="bg-hearts"></div>
+
+<div class="login-container" id="card">
+    <div class="heart-icon">❤️</div>
+    <h2>Masukan PIN</h2>
+
+    <div class="pin-display">
+        <div class="dot" id="dot-1"></div>
+        <div class="dot" id="dot-2"></div>
+        <span class="separator">-</span>
+        <div class="dot" id="dot-3"></div>
+        <div class="dot" id="dot-4"></div>
+        <span class="separator">-</span>
+        <div class="dot" id="dot-5"></div>
+        <div class="dot" id="dot-6"></div>
+    </div>
+
+    <div class="message" id="message"></div>
+
+    <div class="keypad">
+        <button class="key" onclick="addPin('1')">1</button>
+        <button class="key" onclick="addPin('2')">2</button>
+        <button class="key" onclick="addPin('3')">3</button>
+        <button class="key" onclick="addPin('4')">4</button>
+        <button class="key" onclick="addPin('5')">5</button>
+        <button class="key" onclick="addPin('6')">6</button>
+        <button class="key" onclick="addPin('7')">7</button>
+        <button class="key" onclick="addPin('8')">8</button>
+        <button class="key" onclick="addPin('9')">9</button>
+        <button class="key action" onclick="clearPin()">Reset</button>
+        <button class="key" onclick="addPin('0')">0</button>
+        <button class="key action" onclick="backspacePin()">⌫</button>
+    </div>
+</div>
+
+<!-- POP-UP MODAL ESTETIK -->
+<div class="modal-overlay" id="loveModal">
+    <div class="modal-box">
+        <div class="modal-emoji">🥰</div>
+        <h3 class="modal-title">Yeay, Bener Sayang!</h3>
+        <div class="modal-date">28 • 12 • 2023</div>
+        <p class="modal-text">
+            Makasih udah selalu inget hari pertama kita resmi bareng. 
+            Selamat masuk ke ruang paling spesial ❤️
+        </p>
+        <button class="modal-btn" onclick="lanjutHalaman()">Next 💖</button>
+    </div>
+</div>
+
+<script>
+    const TANGGAL_JADIAN = "281223"; 
+    let currentPin = "";
+    let percobaanSalah = 0;
+
+    const pesanSalah = [
+        "Kok salah sih? Masa tanggal jadian sendiri lupa?! 🥺",
+        "Hayo... ini tanggal jadian sama mantan ya?! 😠",
+        "Parah banget masa gak inget 28 Desember kita 😭",
+        "Coba inget-inget lagi sayang, jangan bikin aku ngambek 😤"
+    ];
+
+    const dots = [
+        document.getElementById('dot-1'),
+        document.getElementById('dot-2'),
+        document.getElementById('dot-3'),
+        document.getElementById('dot-4'),
+        document.getElementById('dot-5'),
+        document.getElementById('dot-6')
+    ];
+    const messageEl = document.getElementById('message');
+    const cardEl = document.getElementById('card');
+    const modalEl = document.getElementById('loveModal');
+
+   
+createHearts();
+function addPin(num) {
+if (currentPin.length < 6) {
+currentPin += num;
+updateDots();
+messageEl.textContent = "";
+}
+if (currentPin.length === 6) {
+checkPin();
+}
+}
+function backspacePin() {
+currentPin = currentPin.slice(0, -1);
+updateDots();
+messageEl.textContent = "";
+}
+function clearPin() {
+currentPin = "";
+updateDots();
+messageEl.textContent = "";
+}
+function updateDots() {
+dots.forEach((dot, index) => {
+if (index < currentPin.length) {
+dot.classList.add('filled');
+} else {
+dot.classList.remove('filled');
+}
+});
+}
+function checkPin() {
+if (currentPin === TANGGAL_JADIAN) {
+setTimeout(() => {
+modalEl.classList.add('active');
+}, 600);
+} else {
+messageEl.textContent = pesanSalah[percobaanSalah % pesanSalah.length];
+percobaanSalah++;
+cardEl.classList.add('shake');
+setTimeout(() => {
+cardEl.classList.remove('shake');
+}, 400);
+setTimeout(() => {
+isLocked = false;
+clearPin();
+}, 4000);
+}
+}
+function lanjutHalaman() {
+modalEl.classList.remove('active');
+clearPin();
+window.location.href = "cerita-kita.html";
+}
+</script>
+
+</body>
+</html>
